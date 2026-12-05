@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas · Explorador de países</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>🌍 Atlas <span>Explorador de países</span></h1>
+    <span id="api-status" class="status status--pending" title="Estado de la conexión con atlas-api">API…</span>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <label class="field">
+          <span>Buscar país o capital</span>
+          <input id="search" type="search" placeholder="Ej: peru, santiago, JPN" autocomplete="off">
+        </label>
+        <ul id="search-results" class="results" hidden></ul>
+      </section>
+
+      <section class="panel panel--row">
+        <label class="field">
+          <span>Región</span>
+          <select id="region">
+            <option value="">Todo el mundo</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Colorear por</span>
+          <select id="metric">
+            <option value="population">Población</option>
+            <option value="area">Superficie</option>
+            <option value="density">Densidad</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="panel">
+        <div id="legend" class="legend"></div>
+      </section>
+
+      <section id="country" class="panel card" hidden></section>
+
+      <section id="compare" class="panel" hidden>
+        <h2>Comparar</h2>
+        <div class="compare-form">
+          <span id="compare-a" class="chip"></span>
+          <span>vs</span>
+          <select id="compare-b"></select>
+        </div>
+        <div id="compare-result"></div>
+      </section>
+
+      <section class="panel">
+        <h2 id="ranking-title">Top 10</h2>
+        <ol id="ranking" class="ranking"></ol>
+      </section>
+    </aside>
+
+    <div id="map" class="map" role="region" aria-label="Mapa del mundo"></div>
+  </main>
+
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
